@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "unit_system": "SI",
+  "sources": {
+    "shatz_2014": {
+      "title": "Numerical Inductance Calculations Based on First Principles",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.1371/journal.pone.0111643",
+      "used_tables": [4],
+      "notes": "Table 4 gives Lorenz plus Rosa corrected solenoid values and independently integrated surface-current values."
+    },
+    "wang_2020": {
+      "title": "Analysis and Experiment for WPT Systems with Two Kinds Shielding Coils in EVs",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.3390/en13010277",
+      "used_tables": [1],
+      "notes": "The paper reports COMSOL 5.4 results and LCR-analyzer measurements for coaxial circular WPT coils."
+    },
+    "mohan_1999": {
+      "title": "Simple Accurate Expressions for Planar Spiral Inductances",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://web.stanford.edu/~boyd/papers/inductance_expressions.html",
+      "used_tables": [],
+      "notes": "Source of the circular current-sheet expression used by the application."
+    },
+    "liu_2019": {
+      "title": "Accurate Expressions of Mutual Inductance and Their Calculation of Archimedean Spiral Coils",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.3390/en12102017",
+      "used_tables": [1, 2, 3],
+      "notes": "ANSYS Maxwell 3D and direct Neumann-Gauss results for coaxial continuous Archimedean spirals. The duplicated base point is stored only once."
+    },
+    "hussain_2022": {
+      "title": "Self-Inductance Calculation of the Archimedean Spiral Coil",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.3390/en15010253",
+      "used_tables": [7],
+      "notes": "Measured self-inductance of fabricated circular litz-wire spirals using a Gwinstek LCR-6200."
+    }
+  },
+  "wang_2020_experiment": {
+    "source": "wang_2020",
+    "power_coil": {
+      "turns": 15,
+      "inner_turn_center_diameter_m": 0.300,
+      "outer_turn_center_diameter_m": 0.496,
+      "radial_pitch_m": 0.007,
+      "assumed_wire_radius_m": 0.002,
+      "primary_measured_inductance_h": 0.00012613,
+      "secondary_measured_inductance_h": 0.00012153,
+      "measurement_uncertainty_h": 0.000002
+    },
+    "shielding_coil": {
+      "turns": 3,
+      "inner_turn_center_diameter_m": 0.552,
+      "outer_turn_center_diameter_m": 0.580,
+      "radial_pitch_m": 0.007,
+      "assumed_wire_radius_m": 0.002,
+      "primary_measured_inductance_h": 0.00001515,
+      "secondary_measured_inductance_h": 0.00001530,
+      "measurement_uncertainty_h": 0.0000005
+    },
+    "axial_separation_m": 0.150,
+    "measured_power_to_power_coupling": 0.205,
+    "geometry_interpretation": "The diameter difference is exactly 2*(N-1)*pitch, so the listed diameters are treated as innermost and outermost turn centerline diameters. The experiment table does not repeat wire radius; 2 mm is inherited from the paper's stated simulation conductor radius and is explicitly treated as an assumption."
+  },
+  "wang_2020_comsol": {
+    "source": "wang_2020",
+    "solver": "COMSOL Multiphysics 5.4",
+    "turns": 15,
+    "inner_turn_center_diameter_m": 0.311,
+    "outer_turn_center_diameter_m": 0.515,
+    "wire_radius_m": 0.002,
+    "axial_separation_m": 0.100,
+    "simulated_inductance_h": 0.00012595,
+    "simulated_power_to_power_coupling": 0.358
+  },
+  "hussain_2022_planar_self": [
+    {
+      "case_id": "HUSSAIN-L-07T",
+      "outer_edge_radius_m": 0.0498,
+      "turns": 7,
+      "equivalent_round_diameter_m": 0.0036,
+      "edge_spacing_m": 0.0014,
+      "measured_inductance_h": 0.00000239
+    },
+    {
+      "case_id": "HUSSAIN-L-10T-P5",
+      "outer_edge_radius_m": 0.0618,
+      "turns": 10,
+      "equivalent_round_diameter_m": 0.0036,
+      "edge_spacing_m": 0.0014,
+      "measured_inductance_h": 0.00000543
+    },
+    {
+      "case_id": "HUSSAIN-L-10T-P7P5-W3P6",
+      "outer_edge_radius_m": 0.0868,
+      "turns": 10,
+      "equivalent_round_diameter_m": 0.0036,
+      "edge_spacing_m": 0.0039,
+      "measured_inductance_h": 0.00000734
+    },
+    {
+      "case_id": "HUSSAIN-L-10T-P7P5-W4P2",
+      "outer_edge_radius_m": 0.0871,
+      "turns": 10,
+      "equivalent_round_diameter_m": 0.0042,
+      "edge_spacing_m": 0.0033,
+      "measured_inductance_h": 0.00000734
+    },
+    {
+      "case_id": "HUSSAIN-L-15T",
+      "outer_edge_radius_m": 0.0868,
+      "turns": 15,
+      "equivalent_round_diameter_m": 0.0036,
+      "edge_spacing_m": 0.0014,
+      "measured_inductance_h": 0.00001663
+    },
+    {
+      "case_id": "HUSSAIN-L-17T",
+      "outer_edge_radius_m": 0.08677,
+      "turns": 17,
+      "equivalent_round_diameter_m": 0.0036,
+      "edge_spacing_m": 0.00081,
+      "measured_inductance_h": 0.00002158
+    }
+  ],
+  "hussain_2022_excluded_geometry": {
+    "case_id": "HUSSAIN-L-06T-LARGE-INNER-RADIUS",
+    "reported_radius_m": 0.085,
+    "turns": 6,
+    "pitch_m": 0.005,
+    "wire_diameter_m": 0.0036,
+    "measured_inductance_h": 0.00000700,
+    "reason": "The rendered caption labels the 85 mm quantity as Ri, while the paper also states a 170 mm maximum outer diameter. This point is excluded until the radius convention is resolved from primary geometry data."
+  },
+  "liu_2019_mutual": [
+    {
+      "case_id": "LIU-M-H10",
+      "outer_edge_radius_m": 0.102,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.006,
+      "axial_separation_m": 0.010,
+      "fem_mutual_h": 0.0000035665,
+      "spiral_integral_mutual_h": 0.0000036051
+    },
+    {
+      "case_id": "LIU-M-H30",
+      "outer_edge_radius_m": 0.102,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.006,
+      "axial_separation_m": 0.030,
+      "fem_mutual_h": 0.0000021676,
+      "spiral_integral_mutual_h": 0.0000022125
+    },
+    {
+      "case_id": "LIU-M-H50",
+      "outer_edge_radius_m": 0.102,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.006,
+      "axial_separation_m": 0.050,
+      "fem_mutual_h": 0.0000013932,
+      "spiral_integral_mutual_h": 0.0000014397
+    },
+    {
+      "case_id": "LIU-M-P5",
+      "outer_edge_radius_m": 0.102,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.001,
+      "axial_separation_m": 0.020,
+      "fem_mutual_h": 0.0000040277,
+      "spiral_integral_mutual_h": 0.0000040983
+    },
+    {
+      "case_id": "LIU-M-P10",
+      "outer_edge_radius_m": 0.102,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.006,
+      "axial_separation_m": 0.020,
+      "fem_mutual_h": 0.0000027551,
+      "spiral_integral_mutual_h": 0.0000027974
+    },
+    {
+      "case_id": "LIU-M-P15",
+      "outer_edge_radius_m": 0.102,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.011,
+      "axial_separation_m": 0.020,
+      "fem_mutual_h": 0.0000017232,
+      "spiral_integral_mutual_h": 0.0000017652
+    },
+    {
+      "case_id": "LIU-M-R200",
+      "outer_edge_radius_m": 0.202,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.006,
+      "axial_separation_m": 0.020,
+      "fem_mutual_h": 0.000010776,
+      "spiral_integral_mutual_h": 0.000010912
+    },
+    {
+      "case_id": "LIU-M-R300",
+      "outer_edge_radius_m": 0.302,
+      "turns": 5,
+      "equivalent_round_diameter_m": 0.004,
+      "edge_spacing_m": 0.006,
+      "axial_separation_m": 0.020,
+      "fem_mutual_h": 0.000020625,
+      "spiral_integral_mutual_h": 0.000020984
+    }
+  ],
+  "shatz_2014_solenoids": [
+    {
+      "case_id": "S-A50-N5",
+      "radius_m": 50.0,
+      "wire_radius_m": 0.5,
+      "turns": 5,
+      "current_sheet_length_m": 5.0,
+      "published_lorenz_rosa_inductance_h": 0.00586,
+      "published_numerical_inductance_h": 0.00579
+    },
+    {
+      "case_id": "S-A50-N100",
+      "radius_m": 50.0,
+      "wire_radius_m": 0.5,
+      "turns": 100,
+      "current_sheet_length_m": 100.0,
+      "published_lorenz_rosa_inductance_h": 0.674,
+      "published_numerical_inductance_h": 0.672
+    },
+    {
+      "case_id": "S-A500-N5",
+      "radius_m": 500.0,
+      "wire_radius_m": 0.5,
+      "turns": 5,
+      "current_sheet_length_m": 5.0,
+      "published_lorenz_rosa_inductance_h": 0.0947,
+      "published_numerical_inductance_h": 0.0939
+    },
+    {
+      "case_id": "S-A500-N100",
+      "radius_m": 500.0,
+      "wire_radius_m": 0.5,
+      "turns": 100,
+      "current_sheet_length_m": 100.0,
+      "published_lorenz_rosa_inductance_h": 20.0,
+      "published_numerical_inductance_h": 20.0
+    },
+    {
+      "case_id": "S-A5000-N5",
+      "radius_m": 5000.0,
+      "wire_radius_m": 0.5,
+      "turns": 5,
+      "current_sheet_length_m": 5.0,
+      "published_lorenz_rosa_inductance_h": 1.31,
+      "published_numerical_inductance_h": 1.30
+    },
+    {
+      "case_id": "S-A5000-N100",
+      "radius_m": 5000.0,
+      "wire_radius_m": 0.5,
+      "turns": 100,
+      "current_sheet_length_m": 100.0,
+      "published_lorenz_rosa_inductance_h": 344.0,
+      "published_numerical_inductance_h": 344.0
+    }
+  ]
+}

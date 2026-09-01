@@ -1,0 +1,17 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# PyInstaller 构建产物（打包 exe 通过 GitHub Releases 分发，不进 git）
+build/
+dist/
+
+# 临时文件
+tmp/
+*.log
+
+# 大体积设计源文件（Photoshop 源文件，不进 git）
+*.psd
+
+# 开发对话记录（体积大，不进 git）
+docs/history/conversations/

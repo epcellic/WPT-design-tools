@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "unit_system": "SI",
+  "purpose": "Regression evidence only. These measurements do not fit or modify the application model.",
+  "sample_scope": "Four measured AC-resistance observations from two published WPT coil studies; too small for statistical calibration.",
+  "sources": {
+    "chen_2022": {
+      "title": "Winding loss analysis of planar spiral coil and its structure optimization technique in wireless power transfer system",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.1038/s41598-022-24006-x"
+    },
+    "park_2022": {
+      "title": "An Effective Design Formula for Single-Layer Printed Spiral Coils with the Maximum Quality Factor (Q-Factor) in the Megahertz Frequency Range",
+      "type": "peer_reviewed_primary_research",
+      "url": "https://doi.org/10.3390/s22207761"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "CHEN-ROUND-TX",
+      "source": "chen_2022",
+      "frequency_hz": 200000.0,
+      "measured_r_ac_ohm": 5.74,
+      "expected_v09_model_r_ac_ohm": 2.467045171550533,
+      "coil_display_inputs": {
+        "coil_type": "spiral",
+        "material": "铜线",
+        "d_out": 301.2,
+        "d_in": 198.8,
+        "n": 40,
+        "wire_diameter": 1.2,
+        "spacing": 0.082,
+        "temperature_c": 20.0,
+        "lead_length": 0.0,
+        "winding_direction": 1,
+        "R_override": null
+      }
+    },
+    {
+      "case_id": "CHEN-ROUND-RX",
+      "source": "chen_2022",
+      "frequency_hz": 200000.0,
+      "measured_r_ac_ohm": 1.4,
+      "expected_v09_model_r_ac_ohm": 0.5836050392412052,
+      "coil_display_inputs": {
+        "coil_type": "spiral",
+        "material": "铜线",
+        "d_out": 302.36,
+        "d_in": 197.64,
+        "n": 20,
+        "wire_diameter": 2.36,
+        "spacing": 0.272,
+        "temperature_c": 20.0,
+        "lead_length": 0.0,
+        "winding_direction": 1,
+        "R_override": null
+      }
+    },
+    {
+      "case_id": "PARK-PCB-TX",
+      "source": "park_2022",
+      "frequency_hz": 2000000.0,
+      "measured_r_ac_ohm": 0.751,
+      "expected_v09_model_r_ac_ohm": 0.37422549863863697,
+      "coil_display_inputs": {
+        "coil_type": "spiral",
+        "material": "PCB",
+        "d_out": 200.0,
+        "d_in": 180.0,
+        "n": 5,
+        "width": 1.6,
+        "spacing": 0.5,
+        "thickness": 0.14,
+        "temperature_c": 20.0,
+        "lead_length": 0.0,
+        "winding_direction": 1,
+        "R_override": null
+      }
+    },
+    {
+      "case_id": "PARK-PCB-RX",
+      "source": "park_2022",
+      "frequency_hz": 2000000.0,
+      "measured_r_ac_ohm": 3.067,
+      "expected_v09_model_r_ac_ohm": 1.7330879850149135,
+      "coil_display_inputs": {
+        "coil_type": "spiral",
+        "material": "PCB",
+        "d_out": 200.0,
+        "d_in": 180.0,
+        "n": 10,
+        "width": 0.7,
+        "spacing": 0.333,
+        "thickness": 0.14,
+        "temperature_c": 20.0,
+        "lead_length": 0.0,
+        "winding_direction": 1,
+        "R_override": null
+      }
+    }
+  ]
+}
