@@ -4,7 +4,7 @@
 
 当前正式源码版本为 **V0.11**。正式入口和模块名不带版本后缀；发布版本统一由 `version.py` 管理。
 
-> 第一次使用？请先阅读更容易理解的 [新手使用说明](README_新手版.md)。
+> 第一次使用？请先阅读更容易理解的 [新手使用说明](docs/README_新手版.md)。
 >
 > Agent 或自动化工具修改项目前，必须先阅读 [AGENTS.md](AGENTS.md)。
 
@@ -24,17 +24,16 @@ py main.py
 ```text
 线圈电感设计工具/
 ├─ AGENTS.md                 # Agent 修改前强制阅读规范
-├─ README_新手版.md          # 普通用户从启动到看懂结果的简易说明
 ├─ main.py                   # 当前正式入口
 ├─ version.py                # 应用版本信息的唯一来源
-├─ build.py                  # 当前版本打包入口
-├─ WPT线圈设计工具.spec      # 当前 PyInstaller 配置
+├─ build.py                  # 当前版本打包入口（自动生成 spec）
 ├─ assets/                   # 图标等运行资源
 ├─ core/                     # 计算、连续螺旋数值模型、材料模型、文件管理、可视化数据
 ├─ gui/                      # 当前正式界面
 ├─ tests/                    # 参数校验和 SI 计算回归测试
 ├─ validation/               # 公开实测、COMSOL 与独立数值积分验证
 ├─ docs/
+│  ├─ README_新手版.md        # 普通用户从启动到看懂结果的简易说明
 │  ├─ 路径与文件中文说明.md   # 所有主要路径的中文用途索引
 │  ├─ 公式原理与学习路径.md   # 面向初学者的公式原理教材
 │  ├─ specs/                 # 计算规范草案
@@ -66,11 +65,7 @@ py main.py
 py build.py
 ```
 
-程序名称和输出版本取自 `version.py`。也可以使用当前 spec：
-
-```powershell
-pyinstaller --noconfirm WPT线圈设计工具.spec
-```
+程序名称和输出版本取自 `version.py`，`build.py` 每次运行会自动生成对应的 PyInstaller spec，无需手动维护 spec 文件。产物输出到 `dist/`。
 
 ## 计算规范
 
